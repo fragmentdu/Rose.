@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Для Чучи 🌹</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at center, #1f0a12 0%, #090205 100%);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #fff;
+    }
+
+    .scene {
+      position: relative;
+      width: 300px;
+      height: 400px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: sway 6s ease-in-out infinite alternate;
+    }
+
+    /* Мягкое свечение позади розы */
+    .glow {
+      position: absolute;
+      top: 55px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(255, 20, 60, 0.35) 0%, rgba(255, 20, 60, 0) 70%);
+      border-radius: 50%;
+      opacity: 0;
+      animation: fadeInGlow 4s ease forwards 1.5s;
+    }
+
+    /* Стебель */
+    .stem {
+      position: absolute;
+      bottom: 25px;
+      width: 6px;
+      height: 0;
+      background: linear-gradient(to right, #1b4332, #2d6a4f, #1b4332);
+      border-radius: 3px;
+      animation: growStem 2s ease-out forwards;
+    }
+
+    /* Листья */
+    .leaf {
+      position: absolute;
+      width: 45px;
+      height: 22px;
+      background: linear-gradient(135deg, #2d6a4f, #1b4332);
+      border-radius: 0 50% 0 50%;
+      opacity: 0;
+      transform: scale(0);
+    }
+
+    .leaf.left {
+      bottom: 120px;
+      left: 104px;
+      transform-origin: bottom right;
+      animation: growLeafLeft 1.5s ease-out forwards 1.2s;
+    }
+
+    .leaf.right {
+      bottom: 85px;
+      right: 104px;
+      border-radius: 50% 0 50% 0;
+      transform-origin: bottom left;
+      animation: growLeafRight 1.5s ease-out forwards 1.5s;
+    }
+
+    /* Бутон розы */
+    .rose-head {
+      position: absolute;
+      top: 75px;
+      width: 120px;
+      height: 120px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .petal {
+      position: absolute;
+      bottom: 15px;
+      width: 55px;
+      height: 85px;
+      background: linear-gradient(to top, #590d22, #a4133c 45%, #ff4d6d);
+      border-radius: 50% 50% 35% 35%;
+      transform-origin: bottom center;
+      box-shadow: inset 0 -5px 15px rgba(0, 0, 0, 0.5), 0 0 10px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+    }
+
+    /* Центр бутона */
+    .petal-center {
+      width: 36px;
+      height: 65px;
+      z-index: 5;
+      background: linear-gradient(to top, #800f2f, #c9184a);
+      animation: openCenter 3.5s ease-out forwards 1.2s;
+    }
+
+    /* Внутренние лепестки */
+    .petal-inner-left {
+      z-index: 4;
+      animation: openInnerLeft 4s ease-out forwards 1.6s;
+    }
+    .petal-inner-right {
+      z-index: 4;
+      animation: openInnerRight 4s ease-out forwards 1.6s;
+    }
+
+    /* Средние лепестки */
+    .petal-mid-left {
+      z-index: 3;
+      width: 65px;
+      height: 90px;
+      animation: openMidLeft 4.5s ease-out forwards 2s;
+    }
+    .petal-mid-right {
+      z-index: 3;
+      width: 65px;
+      height: 90px;
+      animation: openMidRight 4.5s ease-out forwards 2s;
+    }
+
+    /* Внешние лепестки */
+    .petal-outer-left {
+      z-index: 2;
+      width: 72px;
+      height: 92px;
+      background: linear-gradient(to top, #4a0818, #800f2f 50%, #ff758f);
+      animation: openOuterLeft 5s ease-out forwards 2.4s;
+    }
+    .petal-outer-right {
+      z-index: 2;
+      width: 72px;
+      height: 92px;
+      background: linear-gradient(to top, #4a0818, #800f2f 50%, #ff758f);
+      animation: openOuterRight 5s ease-out forwards 2.4s;
+    }
+
+    /* Чашелистики под бутоном */
+    .sepal {
+      position: absolute;
+      bottom: 8px;
+      width: 14px;
+      height: 35px;
+      background: #2d6a4f;
+      border-radius: 50% 50% 0 0;
+      z-index: 6;
+      transform-origin: bottom center;
+      opacity: 0;
+    }
+    .sepal.s1 { animation: openSepalLeft 2s ease-out forwards 1.5s; }
+    .sepal.s2 { animation: openSepalRight 2s ease-out forwards 1.5s; }
+
+    /* Текст внизу */
+    .message {
+      margin-top: 8px;
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0.5px;
+      color: #ffccd5;
+      text-align: center;
+      padding: 0 24px;
+      opacity: 0;
+      transform: translateY(15px);
+      animation: fadeInText 2.5s ease forwards 4.5s;
+      text-shadow: 0 0 12px rgba(255, 77, 109, 0.5);
+    }
+
+    .signature {
+      display: block;
+      margin-top: 6px;
+      font-size: 17px;
+      font-style: italic;
+      color: #ff8fa3;
+    }
+
+    /* Анимации */
+    @keyframes growStem {
+      to { height: 205px; }
+    }
+
+    @keyframes growLeafLeft {
+      to { opacity: 1; transform: scale(1) rotate(-15deg); }
+    }
+
+    @keyframes growLeafRight {
+      to { opacity: 1; transform: scale(1) rotate(15deg); }
+    }
+
+    @keyframes openCenter {
+      0% { opacity: 0; transform: scale(0.3); }
+      30% { opacity: 1; }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes openInnerLeft {
+      0% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+      20% { opacity: 1; }
+      100% { opacity: 1; transform: scale(1) rotate(-16deg) translateX(-6px); }
+    }
+
+    @keyframes openInnerRight {
+      0% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+      20% { opacity: 1; }
+      100% { opacity: 1; transform: scale(1) rotate(16deg) translateX(6px); }
+    }
+
+    @keyframes openMidLeft {
+      0% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+      20% { opacity: 1; }
+      100% { opacity: 1; transform: scale(1) rotate(-34deg) translateX(-12px); }
+    }
+
+    @keyframes openMidRight {
+      0% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+      20% { opacity: 1; }
+      100% { opacity: 1; transform: scale(1) rotate(34deg) translateX(12px); }
+    }
+
+    @keyframes openOuterLeft {
+      0% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+      20% { opacity: 1; }
+      100% { opacity: 1; transform: scale(1) rotate(-52deg) translateX(-18px); }
+    }
+
+    @keyframes openOuterRight {
+      0% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+      20% { opacity: 1; }
+      100% { opacity: 1; transform: scale(1) rotate(52deg) translateX(18px); }
+    }
+
+    @keyframes openSepalLeft {
+      to { opacity: 1; transform: rotate(-55deg); }
+    }
+
+    @keyframes openSepalRight {
+      to { opacity: 1; transform: rotate(55deg); }
+    }
+
+    @keyframes fadeInGlow {
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInText {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes sway {
+      0% { transform: rotate(-1.5deg); }
+      100% { transform: rotate(1.5deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scene">
+    <div class="glow"></div>
+    <div class="stem"></div>
+    <div class="leaf left"></div>
+    <div class="leaf right"></div>
+    
+    <div class="rose-head">
+      <div class="petal petal-outer-left"></div>
+      <div class="petal petal-outer-right"></div>
+      <div class="petal petal-mid-left"></div>
+      <div class="petal petal-mid-right"></div>
+      <div class="petal petal-inner-left"></div>
+      <div class="petal petal-inner-right"></div>
+      <div class="petal petal-center"></div>
+      <div class="sepal s1"></div>
+      <div class="sepal s2"></div>
+    </div>
+  </div>
+
+  <div class="message">
+    Это для тебя, Чуча ❤️
+    <span class="signature">от твоего Дуреня</span>
+  </div>
+
+  <script>
+    if (window.Telegram && window.Telegram.WebApp) {
+      const tg = window.Telegram.WebApp;
+      tg.ready();
+      tg.expand();
+      tg.setHeaderColor('#090205');
+      tg.setBackgroundColor('#090205');
+    }
+  </script>
+</body>
+</html>
