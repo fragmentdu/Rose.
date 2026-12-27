@@ -13,256 +13,76 @@
     }
 
     body {
-      background: radial-gradient(circle at center, #260610 0%, #0a0104 100%);
+      background: radial-gradient(circle at center, #290711 0%, #0d0104 85%, #050002 100%);
       height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       overflow: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: #fff;
+      font-family: "Courier New", Courier, monospace;
+      color: #f5d0d6;
+      padding: 45px 16px 30px;
     }
 
-    /* Контейнер бутона (вид сверху) */
-    .rose-container {
+    /* Текст сверху как на картинке */
+    .header-text {
+      text-align: center;
+      z-index: 10;
+      opacity: 0;
+      transform: translateY(-10px);
+      animation: fadeInTop 2.5s ease forwards 0.4s;
+    }
+
+    .main-title {
+      font-size: 20px;
+      letter-spacing: 2px;
+      color: #e8c5cb;
+      text-shadow: 0 0 12px rgba(255, 120, 145, 0.5);
+      margin-bottom: 6px;
+    }
+
+    .sub-title {
+      font-size: 16px;
+      letter-spacing: 1.5px;
+      color: #ff8fa3;
+      text-shadow: 0 0 10px rgba(255, 77, 109, 0.4);
+    }
+
+    /* Холст для розы из символов */
+    .canvas-wrap {
       position: relative;
-      width: 300px;
-      height: 300px;
+      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: slowSpin 35s linear infinite;
+      width: 100%;
     }
 
-    /* Мягкое рубиновое свечение под розой */
-    .glow {
-      position: absolute;
-      width: 240px;
-      height: 240px;
-      background: radial-gradient(circle, rgba(220, 20, 60, 0.45) 0%, rgba(160, 10, 40, 0) 72%);
-      border-radius: 50%;
-      opacity: 0;
-      animation: fadeIn 4s ease forwards 0.5s;
-    }
-
-    /* Зеленые листья под бутоном */
-    .leaf {
-      position: absolute;
-      width: 95px;
-      height: 60px;
-      background: radial-gradient(circle at 30% 30%, #2d6a4f, #132a13);
-      border-radius: 0 75% 0 75%;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
-      opacity: 0;
-      transform: rotate(var(--r)) scale(0.2);
-      animation: bloomLeaf 3s ease-out forwards 0.4s;
-    }
-
-    /* Общий стиль лепестков */
-    .petal {
-      position: absolute;
-      border-radius: 50% 50% 42% 42% / 62% 62% 38% 38%;
-      box-shadow: 
-        inset 0 4px 12px rgba(255, 140, 165, 0.35),
-        inset 0 -12px 22px rgba(35, 0, 10, 0.85),
-        0 6px 16px rgba(0, 0, 0, 0.65);
-      opacity: 0;
-      transform: rotate(var(--r)) translateY(0px) scale(0.15);
-      animation: bloomPetal var(--dur) cubic-bezier(0.22, 1, 0.36, 1) forwards var(--delay);
-    }
-
-    /* Внешний пышный ряд */
-    .p-outer {
-      width: 118px;
-      height: 112px;
-      background: radial-gradient(circle at 50% 18%, #ff4d6d 0%, #b5173e 45%, #590d22 100%);
-      --dist: -66px;
-      --s: 1.05;
-      --dur: 5.2s;
-    }
-
-    /* Второй ряд */
-    .p-mid-outer {
-      width: 102px;
-      height: 98px;
-      background: radial-gradient(circle at 50% 18%, #ff3355 0%, #a4133c 48%, #4d081a 100%);
-      --dist: -50px;
-      --s: 1;
-      --dur: 4.8s;
-    }
-
-    /* Третий ряд */
-    .p-mid-inner {
-      width: 84px;
-      height: 82px;
-      background: radial-gradient(circle at 50% 20%, #e01e48 0%, #800f2f 55%, #3b0412 100%);
-      --dist: -35px;
-      --s: 0.96;
-      --dur: 4.4s;
-    }
-
-    /* Четвертый ряд (ближе к центру) */
-    .p-inner {
-      width: 64px;
-      height: 64px;
-      background: radial-gradient(circle at 50% 22%, #c9184a 0%, #6b0923 60%, #2b020c 100%);
-      --dist: -21px;
-      --s: 0.92;
-      --dur: 4s;
-    }
-
-    /* Плотная серединка бутона */
-    .p-core {
-      width: 44px;
-      height: 44px;
-      background: radial-gradient(circle at 50% 25%, #a4133c 0%, #4a0517 70%, #1f0108 100%);
-      --dist: -9px;
-      --s: 0.88;
-      --dur: 3.5s;
-    }
-
-    /* Самый центр (спираль) */
-    .center-bud {
-      position: absolute;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #800f2f, #26010a);
-      box-shadow: inset 0 2px 6px rgba(255, 100, 130, 0.3), 0 2px 8px rgba(0, 0, 0, 0.8);
-      opacity: 0;
-      transform: scale(0.2);
-      animation: bloomCenter 3s ease forwards 0.5s;
-    }
-
-    /* Текст внизу */
-    .message {
-      margin-top: 28px;
-      font-size: 21px;
-      font-weight: 400;
-      line-height: 1.45;
-      letter-spacing: 0.5px;
-      color: #ffccd5;
-      text-align: center;
-      padding: 0 24px;
-      opacity: 0;
-      transform: translateY(15px);
-      animation: fadeInText 2.5s ease forwards 4.8s;
-      text-shadow: 0 0 14px rgba(255, 77, 109, 0.55);
-    }
-
-    .signature {
+    canvas {
       display: block;
-      margin-top: 6px;
-      font-size: 17px;
-      font-style: italic;
-      color: #ff8fa3;
+      max-width: 100%;
+      max-height: 100%;
+      filter: drop-shadow(0 0 25px rgba(220, 20, 60, 0.35));
     }
 
-    /* Анимации раскрытия */
-    @keyframes bloomPetal {
-      0% {
-        opacity: 0;
-        transform: rotate(var(--r)) translateY(-5px) scale(0.15);
-      }
-      20% {
-        opacity: 1;
-      }
-      100% {
-        opacity: 1;
-        transform: rotate(var(--r)) translateY(var(--dist)) scale(var(--s));
-      }
-    }
-
-    @keyframes bloomLeaf {
-      0% {
-        opacity: 0;
-        transform: rotate(var(--r)) translateY(0px) scale(0.2);
-      }
-      100% {
-        opacity: 0.9;
-        transform: rotate(var(--r)) translateY(-88px) scale(1);
-      }
-    }
-
-    @keyframes bloomCenter {
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    @keyframes fadeIn {
-      to { opacity: 1; }
-    }
-
-    @keyframes fadeInText {
+    @keyframes fadeInTop {
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
-
-    @keyframes slowSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
   </style>
 </head>
 <body>
 
-  <div class="rose-container">
-    <div class="glow"></div>
-
-    <!-- Нижние листья -->
-    <div class="leaf" style="--r: 35deg;"></div>
-    <div class="leaf" style="--r: 155deg;"></div>
-    <div class="leaf" style="--r: 275deg;"></div>
-
-    <!-- 1-й слой (самые широкие внешние лепестки) -->
-    <div class="petal p-outer" style="--r: 0deg; --delay: 2.3s;"></div>
-    <div class="petal p-outer" style="--r: 51deg; --delay: 2.4s;"></div>
-    <div class="petal p-outer" style="--r: 102deg; --delay: 2.5s;"></div>
-    <div class="petal p-outer" style="--r: 154deg; --delay: 2.6s;"></div>
-    <div class="petal p-outer" style="--r: 205deg; --delay: 2.7s;"></div>
-    <div class="petal p-outer" style="--r: 257deg; --delay: 2.8s;"></div>
-    <div class="petal p-outer" style="--r: 308deg; --delay: 2.9s;"></div>
-
-    <!-- 2-й слой -->
-    <div class="petal p-mid-outer" style="--r: 25deg; --delay: 1.9s;"></div>
-    <div class="petal p-mid-outer" style="--r: 85deg; --delay: 2.0s;"></div>
-    <div class="petal p-mid-outer" style="--r: 145deg; --delay: 2.1s;"></div>
-    <div class="petal p-mid-outer" style="--r: 205deg; --delay: 2.2s;"></div>
-    <div class="petal p-mid-outer" style="--r: 265deg; --delay: 2.3s;"></div>
-    <div class="petal p-mid-outer" style="--r: 325deg; --delay: 2.4s;"></div>
-
-    <!-- 3-й слой -->
-    <div class="petal p-mid-inner" style="--r: 10deg; --delay: 1.5s;"></div>
-    <div class="petal p-mid-inner" style="--r: 82deg; --delay: 1.6s;"></div>
-    <div class="petal p-mid-inner" style="--r: 154deg; --delay: 1.7s;"></div>
-    <div class="petal p-mid-inner" style="--r: 226deg; --delay: 1.8s;"></div>
-    <div class="petal p-mid-inner" style="--r: 298deg; --delay: 1.9s;"></div>
-
-    <!-- 4-й слой -->
-    <div class="petal p-inner" style="--r: 40deg; --delay: 1.1s;"></div>
-    <div class="petal p-inner" style="--r: 112deg; --delay: 1.2s;"></div>
-    <div class="petal p-inner" style="--r: 184deg; --delay: 1.3s;"></div>
-    <div class="petal p-inner" style="--r: 256deg; --delay: 1.4s;"></div>
-    <div class="petal p-inner" style="--r: 328deg; --delay: 1.5s;"></div>
-
-    <!-- 5-й слой (внутренний) -->
-    <div class="petal p-core" style="--r: 15deg; --delay: 0.7s;"></div>
-    <div class="petal p-core" style="--r: 105deg; --delay: 0.8s;"></div>
-    <div class="petal p-core" style="--r: 195deg; --delay: 0.9s;"></div>
-    <div class="petal p-core" style="--r: 285deg; --delay: 1.0s;"></div>
-
-    <!-- Серединка -->
-    <div class="center-bud"></div>
+  <div class="header-text">
+    <div class="main-title">для тебя, Чуча ❤️</div>
+    <div class="sub-title">от твоего Дуреня</div>
   </div>
 
-  <div class="message">
-    Это для тебя, Чуча ❤️
-    <span class="signature">от твоего Дуреня</span>
+  <div class="canvas-wrap">
+    <canvas id="roseCanvas"></canvas>
   </div>
 
   <script>
@@ -270,9 +90,136 @@
       const tg = window.Telegram.WebApp;
       tg.ready();
       tg.expand();
-      tg.setHeaderColor('#0a0104');
-      tg.setBackgroundColor('#0a0104');
+      tg.setHeaderColor('#0d0104');
+      tg.setBackgroundColor('#0d0104');
     }
+
+    const canvas = document.getElementById('roseCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const size = Math.min(window.innerWidth, window.innerHeight * 0.72, 420);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = size * dpr;
+    canvas.height = size * dpr;
+    canvas.style.width = size + 'px';
+    canvas.style.height = size + 'px';
+    ctx.scale(dpr, dpr);
+
+    // Символы и слова, из которых соткана роза
+    const phrase = "ЧУЧА•ЛЮБЛЮ•ТЕБЯ•";
+    const step = 6.2; // Плотность матрицы символов
+    const cols = Math.floor(size / step);
+    const rows = Math.floor(size / step);
+    const cx = size / 2;
+    const cy = size / 2;
+    const maxR = size * 0.43;
+
+    // Плавающие пылинки вокруг (как на референсе)
+    const particles = Array.from({ length: 28 }, () => ({
+      x: Math.random() * size,
+      y: Math.random() * size,
+      r: Math.random() * 1.6 + 0.5,
+      vy: -(Math.random() * 0.25 + 0.08),
+      alpha: Math.random() * 0.5 + 0.15
+    }));
+
+    let bloom = 0; // Степень раскрытия бутона (от 0 до 1)
+    let time = 0;
+
+    // Математическая модель 3D-бутона розы (вид сверху)
+    function getRoseBrightness(nx, ny, openProgress, rot) {
+      // Поворот координат
+      const cosR = Math.cos(rot);
+      const sinR = Math.sin(rot);
+      const x = nx * cosR - ny * sinR;
+      const y = nx * sinR + ny * cosR;
+
+      const r = Math.hypot(x, y);
+      // Текущий радиус бутона зависит от стадии раскрытия
+      const currentMaxRadius = 0.22 + 0.78 * openProgress;
+      if (r > currentMaxRadius) return null;
+
+      const normR = r / currentMaxRadius;
+      const theta = Math.atan2(y, x);
+
+      // Спиральные слои лепестков (золотой угол / спираль розы)
+      const spiral = normR * (11.5 - 3.5 * openProgress) + theta * 2.0;
+      const petalWave = Math.sin(spiral + Math.sin(theta * 3.0 + normR * 4.0) * 0.65);
+
+      // Складки лепестков по окружности (5 лепестков на оборот)
+      const layerIndex = Math.floor(spiral / (Math.PI * 2));
+      const lobe = Math.cos(theta * 5.0 + layerIndex * 1.45) * 0.12 * normR;
+
+      // Края лепестков подсвечиваются ярче (эффект бархата и бликов)
+      const ridge = Math.pow(Math.max(0, petalWave + lobe), 1.45);
+
+      // Затенение к центру бутона и мягкий край снаружи
+      const coreDepth = 0.28 + 0.72 * Math.pow(normR, 0.55);
+      const outerFade = 1 - Math.pow(Math.max(0, (normR - 0.86) / 0.14), 2);
+
+      // Световой блик сверху-слева (как на фото)
+      const highlight = Math.max(0, (-x * 0.65 - y * 0.65) * 0.55 + 0.5);
+
+      const intensity = (ridge * 0.78 + 0.22) * coreDepth * outerFade * (0.65 + 0.65 * highlight);
+      return Math.min(1, Math.max(0, intensity));
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, size, size);
+      time += 0.012;
+
+      // Плавное замедляющееся раскрытие бутона (~6 секунд)
+      if (bloom < 1) {
+        bloom += (1 - bloom) * 0.011;
+        if (bloom > 0.998) bloom = 1;
+      }
+
+      // Рисуем мягкие светящиеся частицы на фоне
+      for (const p of particles) {
+        p.y += p.vy;
+        if (p.y < 0) p.y = size;
+        ctx.fillStyle = `rgba(255, 160, 180, ${p.alpha * bloom})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.font = `bold ${Math.floor(step * 1.05)}px "Courier New", monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      let charIndex = 0;
+      const slowRotation = time * 0.18;
+
+      for (let row = 0; row < rows; row++) {
+        for (let col = 0; col < cols; col++) {
+          const px = col * step + step / 2;
+          const py = row * step + step / 2;
+
+          const nx = (px - cx) / maxR;
+          const ny = (py - cy) / maxR;
+
+          const val = getRoseBrightness(nx, ny, bloom, slowRotation);
+
+          if (val !== null && val > 0.08) {
+            // Цветовая палитра от глубокого винного до ярко-алого и розово-белого блика
+            const r = Math.min(255, Math.floor(110 + val * 155));
+            const g = Math.min(245, Math.floor(Math.pow(val, 2.6) * 215));
+            const b = Math.min(245, Math.floor(15 + Math.pow(val, 2.3) * 210));
+            const alpha = Math.min(1, val * 1.15);
+
+            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+            const ch = phrase[charIndex % phrase.length];
+            ctx.fillText(ch, px, py);
+          }
+          charIndex++;
+        }
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    render();
   </script>
 </body>
 </html>
