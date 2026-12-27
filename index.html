@@ -13,7 +13,7 @@
     }
 
     body {
-      background: radial-gradient(circle at center, #1f0a12 0%, #090205 100%);
+      background: radial-gradient(circle at center, #260610 0%, #0a0104 100%);
       height: 100vh;
       display: flex;
       flex-direction: column;
@@ -24,166 +24,131 @@
       color: #fff;
     }
 
-    .scene {
+    /* Контейнер бутона (вид сверху) */
+    .rose-container {
       position: relative;
       width: 300px;
-      height: 400px;
+      height: 300px;
       display: flex;
-      justify-content: center;
       align-items: center;
-      animation: sway 6s ease-in-out infinite alternate;
+      justify-content: center;
+      animation: slowSpin 35s linear infinite;
     }
 
-    /* Мягкое свечение позади розы */
+    /* Мягкое рубиновое свечение под розой */
     .glow {
       position: absolute;
-      top: 55px;
-      width: 180px;
-      height: 180px;
-      background: radial-gradient(circle, rgba(255, 20, 60, 0.35) 0%, rgba(255, 20, 60, 0) 70%);
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(220, 20, 60, 0.45) 0%, rgba(160, 10, 40, 0) 72%);
       border-radius: 50%;
       opacity: 0;
-      animation: fadeInGlow 4s ease forwards 1.5s;
+      animation: fadeIn 4s ease forwards 0.5s;
     }
 
-    /* Стебель */
-    .stem {
-      position: absolute;
-      bottom: 25px;
-      width: 6px;
-      height: 0;
-      background: linear-gradient(to right, #1b4332, #2d6a4f, #1b4332);
-      border-radius: 3px;
-      animation: growStem 2s ease-out forwards;
-    }
-
-    /* Листья */
+    /* Зеленые листья под бутоном */
     .leaf {
       position: absolute;
-      width: 45px;
-      height: 22px;
-      background: linear-gradient(135deg, #2d6a4f, #1b4332);
-      border-radius: 0 50% 0 50%;
+      width: 95px;
+      height: 60px;
+      background: radial-gradient(circle at 30% 30%, #2d6a4f, #132a13);
+      border-radius: 0 75% 0 75%;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
       opacity: 0;
-      transform: scale(0);
+      transform: rotate(var(--r)) scale(0.2);
+      animation: bloomLeaf 3s ease-out forwards 0.4s;
     }
 
-    .leaf.left {
-      bottom: 120px;
-      left: 104px;
-      transform-origin: bottom right;
-      animation: growLeafLeft 1.5s ease-out forwards 1.2s;
-    }
-
-    .leaf.right {
-      bottom: 85px;
-      right: 104px;
-      border-radius: 50% 0 50% 0;
-      transform-origin: bottom left;
-      animation: growLeafRight 1.5s ease-out forwards 1.5s;
-    }
-
-    /* Бутон розы */
-    .rose-head {
-      position: absolute;
-      top: 75px;
-      width: 120px;
-      height: 120px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
+    /* Общий стиль лепестков */
     .petal {
       position: absolute;
-      bottom: 15px;
-      width: 55px;
-      height: 85px;
-      background: linear-gradient(to top, #590d22, #a4133c 45%, #ff4d6d);
-      border-radius: 50% 50% 35% 35%;
-      transform-origin: bottom center;
-      box-shadow: inset 0 -5px 15px rgba(0, 0, 0, 0.5), 0 0 10px rgba(0, 0, 0, 0.3);
+      border-radius: 50% 50% 42% 42% / 62% 62% 38% 38%;
+      box-shadow: 
+        inset 0 4px 12px rgba(255, 140, 165, 0.35),
+        inset 0 -12px 22px rgba(35, 0, 10, 0.85),
+        0 6px 16px rgba(0, 0, 0, 0.65);
       opacity: 0;
+      transform: rotate(var(--r)) translateY(0px) scale(0.15);
+      animation: bloomPetal var(--dur) cubic-bezier(0.22, 1, 0.36, 1) forwards var(--delay);
     }
 
-    /* Центр бутона */
-    .petal-center {
-      width: 36px;
-      height: 65px;
-      z-index: 5;
-      background: linear-gradient(to top, #800f2f, #c9184a);
-      animation: openCenter 3.5s ease-out forwards 1.2s;
+    /* Внешний пышный ряд */
+    .p-outer {
+      width: 118px;
+      height: 112px;
+      background: radial-gradient(circle at 50% 18%, #ff4d6d 0%, #b5173e 45%, #590d22 100%);
+      --dist: -66px;
+      --s: 1.05;
+      --dur: 5.2s;
     }
 
-    /* Внутренние лепестки */
-    .petal-inner-left {
-      z-index: 4;
-      animation: openInnerLeft 4s ease-out forwards 1.6s;
-    }
-    .petal-inner-right {
-      z-index: 4;
-      animation: openInnerRight 4s ease-out forwards 1.6s;
-    }
-
-    /* Средние лепестки */
-    .petal-mid-left {
-      z-index: 3;
-      width: 65px;
-      height: 90px;
-      animation: openMidLeft 4.5s ease-out forwards 2s;
-    }
-    .petal-mid-right {
-      z-index: 3;
-      width: 65px;
-      height: 90px;
-      animation: openMidRight 4.5s ease-out forwards 2s;
+    /* Второй ряд */
+    .p-mid-outer {
+      width: 102px;
+      height: 98px;
+      background: radial-gradient(circle at 50% 18%, #ff3355 0%, #a4133c 48%, #4d081a 100%);
+      --dist: -50px;
+      --s: 1;
+      --dur: 4.8s;
     }
 
-    /* Внешние лепестки */
-    .petal-outer-left {
-      z-index: 2;
-      width: 72px;
-      height: 92px;
-      background: linear-gradient(to top, #4a0818, #800f2f 50%, #ff758f);
-      animation: openOuterLeft 5s ease-out forwards 2.4s;
-    }
-    .petal-outer-right {
-      z-index: 2;
-      width: 72px;
-      height: 92px;
-      background: linear-gradient(to top, #4a0818, #800f2f 50%, #ff758f);
-      animation: openOuterRight 5s ease-out forwards 2.4s;
+    /* Третий ряд */
+    .p-mid-inner {
+      width: 84px;
+      height: 82px;
+      background: radial-gradient(circle at 50% 20%, #e01e48 0%, #800f2f 55%, #3b0412 100%);
+      --dist: -35px;
+      --s: 0.96;
+      --dur: 4.4s;
     }
 
-    /* Чашелистики под бутоном */
-    .sepal {
+    /* Четвертый ряд (ближе к центру) */
+    .p-inner {
+      width: 64px;
+      height: 64px;
+      background: radial-gradient(circle at 50% 22%, #c9184a 0%, #6b0923 60%, #2b020c 100%);
+      --dist: -21px;
+      --s: 0.92;
+      --dur: 4s;
+    }
+
+    /* Плотная серединка бутона */
+    .p-core {
+      width: 44px;
+      height: 44px;
+      background: radial-gradient(circle at 50% 25%, #a4133c 0%, #4a0517 70%, #1f0108 100%);
+      --dist: -9px;
+      --s: 0.88;
+      --dur: 3.5s;
+    }
+
+    /* Самый центр (спираль) */
+    .center-bud {
       position: absolute;
-      bottom: 8px;
-      width: 14px;
-      height: 35px;
-      background: #2d6a4f;
-      border-radius: 50% 50% 0 0;
-      z-index: 6;
-      transform-origin: bottom center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #800f2f, #26010a);
+      box-shadow: inset 0 2px 6px rgba(255, 100, 130, 0.3), 0 2px 8px rgba(0, 0, 0, 0.8);
       opacity: 0;
+      transform: scale(0.2);
+      animation: bloomCenter 3s ease forwards 0.5s;
     }
-    .sepal.s1 { animation: openSepalLeft 2s ease-out forwards 1.5s; }
-    .sepal.s2 { animation: openSepalRight 2s ease-out forwards 1.5s; }
 
     /* Текст внизу */
     .message {
-      margin-top: 8px;
+      margin-top: 28px;
       font-size: 21px;
       font-weight: 400;
-      line-height: 1.4;
+      line-height: 1.45;
       letter-spacing: 0.5px;
       color: #ffccd5;
       text-align: center;
       padding: 0 24px;
       opacity: 0;
       transform: translateY(15px);
-      animation: fadeInText 2.5s ease forwards 4.5s;
-      text-shadow: 0 0 12px rgba(255, 77, 109, 0.5);
+      animation: fadeInText 2.5s ease forwards 4.8s;
+      text-shadow: 0 0 14px rgba(255, 77, 109, 0.55);
     }
 
     .signature {
@@ -194,102 +159,105 @@
       color: #ff8fa3;
     }
 
-    /* Анимации */
-    @keyframes growStem {
-      to { height: 205px; }
+    /* Анимации раскрытия */
+    @keyframes bloomPetal {
+      0% {
+        opacity: 0;
+        transform: rotate(var(--r)) translateY(-5px) scale(0.15);
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 1;
+        transform: rotate(var(--r)) translateY(var(--dist)) scale(var(--s));
+      }
     }
 
-    @keyframes growLeafLeft {
-      to { opacity: 1; transform: scale(1) rotate(-15deg); }
+    @keyframes bloomLeaf {
+      0% {
+        opacity: 0;
+        transform: rotate(var(--r)) translateY(0px) scale(0.2);
+      }
+      100% {
+        opacity: 0.9;
+        transform: rotate(var(--r)) translateY(-88px) scale(1);
+      }
     }
 
-    @keyframes growLeafRight {
-      to { opacity: 1; transform: scale(1) rotate(15deg); }
+    @keyframes bloomCenter {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
     }
 
-    @keyframes openCenter {
-      0% { opacity: 0; transform: scale(0.3); }
-      30% { opacity: 1; }
-      100% { opacity: 1; transform: scale(1); }
-    }
-
-    @keyframes openInnerLeft {
-      0% { opacity: 0; transform: scale(0.4) rotate(0deg); }
-      20% { opacity: 1; }
-      100% { opacity: 1; transform: scale(1) rotate(-16deg) translateX(-6px); }
-    }
-
-    @keyframes openInnerRight {
-      0% { opacity: 0; transform: scale(0.4) rotate(0deg); }
-      20% { opacity: 1; }
-      100% { opacity: 1; transform: scale(1) rotate(16deg) translateX(6px); }
-    }
-
-    @keyframes openMidLeft {
-      0% { opacity: 0; transform: scale(0.4) rotate(0deg); }
-      20% { opacity: 1; }
-      100% { opacity: 1; transform: scale(1) rotate(-34deg) translateX(-12px); }
-    }
-
-    @keyframes openMidRight {
-      0% { opacity: 0; transform: scale(0.4) rotate(0deg); }
-      20% { opacity: 1; }
-      100% { opacity: 1; transform: scale(1) rotate(34deg) translateX(12px); }
-    }
-
-    @keyframes openOuterLeft {
-      0% { opacity: 0; transform: scale(0.4) rotate(0deg); }
-      20% { opacity: 1; }
-      100% { opacity: 1; transform: scale(1) rotate(-52deg) translateX(-18px); }
-    }
-
-    @keyframes openOuterRight {
-      0% { opacity: 0; transform: scale(0.4) rotate(0deg); }
-      20% { opacity: 1; }
-      100% { opacity: 1; transform: scale(1) rotate(52deg) translateX(18px); }
-    }
-
-    @keyframes openSepalLeft {
-      to { opacity: 1; transform: rotate(-55deg); }
-    }
-
-    @keyframes openSepalRight {
-      to { opacity: 1; transform: rotate(55deg); }
-    }
-
-    @keyframes fadeInGlow {
+    @keyframes fadeIn {
       to { opacity: 1; }
     }
 
     @keyframes fadeInText {
-      to { opacity: 1; transform: translateY(0); }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    @keyframes sway {
-      0% { transform: rotate(-1.5deg); }
-      100% { transform: rotate(1.5deg); }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
   </style>
 </head>
 <body>
 
-  <div class="scene">
+  <div class="rose-container">
     <div class="glow"></div>
-    <div class="stem"></div>
-    <div class="leaf left"></div>
-    <div class="leaf right"></div>
-    
-    <div class="rose-head">
-      <div class="petal petal-outer-left"></div>
-      <div class="petal petal-outer-right"></div>
-      <div class="petal petal-mid-left"></div>
-      <div class="petal petal-mid-right"></div>
-      <div class="petal petal-inner-left"></div>
-      <div class="petal petal-inner-right"></div>
-      <div class="petal petal-center"></div>
-      <div class="sepal s1"></div>
-      <div class="sepal s2"></div>
-    </div>
+
+    <!-- Нижние листья -->
+    <div class="leaf" style="--r: 35deg;"></div>
+    <div class="leaf" style="--r: 155deg;"></div>
+    <div class="leaf" style="--r: 275deg;"></div>
+
+    <!-- 1-й слой (самые широкие внешние лепестки) -->
+    <div class="petal p-outer" style="--r: 0deg; --delay: 2.3s;"></div>
+    <div class="petal p-outer" style="--r: 51deg; --delay: 2.4s;"></div>
+    <div class="petal p-outer" style="--r: 102deg; --delay: 2.5s;"></div>
+    <div class="petal p-outer" style="--r: 154deg; --delay: 2.6s;"></div>
+    <div class="petal p-outer" style="--r: 205deg; --delay: 2.7s;"></div>
+    <div class="petal p-outer" style="--r: 257deg; --delay: 2.8s;"></div>
+    <div class="petal p-outer" style="--r: 308deg; --delay: 2.9s;"></div>
+
+    <!-- 2-й слой -->
+    <div class="petal p-mid-outer" style="--r: 25deg; --delay: 1.9s;"></div>
+    <div class="petal p-mid-outer" style="--r: 85deg; --delay: 2.0s;"></div>
+    <div class="petal p-mid-outer" style="--r: 145deg; --delay: 2.1s;"></div>
+    <div class="petal p-mid-outer" style="--r: 205deg; --delay: 2.2s;"></div>
+    <div class="petal p-mid-outer" style="--r: 265deg; --delay: 2.3s;"></div>
+    <div class="petal p-mid-outer" style="--r: 325deg; --delay: 2.4s;"></div>
+
+    <!-- 3-й слой -->
+    <div class="petal p-mid-inner" style="--r: 10deg; --delay: 1.5s;"></div>
+    <div class="petal p-mid-inner" style="--r: 82deg; --delay: 1.6s;"></div>
+    <div class="petal p-mid-inner" style="--r: 154deg; --delay: 1.7s;"></div>
+    <div class="petal p-mid-inner" style="--r: 226deg; --delay: 1.8s;"></div>
+    <div class="petal p-mid-inner" style="--r: 298deg; --delay: 1.9s;"></div>
+
+    <!-- 4-й слой -->
+    <div class="petal p-inner" style="--r: 40deg; --delay: 1.1s;"></div>
+    <div class="petal p-inner" style="--r: 112deg; --delay: 1.2s;"></div>
+    <div class="petal p-inner" style="--r: 184deg; --delay: 1.3s;"></div>
+    <div class="petal p-inner" style="--r: 256deg; --delay: 1.4s;"></div>
+    <div class="petal p-inner" style="--r: 328deg; --delay: 1.5s;"></div>
+
+    <!-- 5-й слой (внутренний) -->
+    <div class="petal p-core" style="--r: 15deg; --delay: 0.7s;"></div>
+    <div class="petal p-core" style="--r: 105deg; --delay: 0.8s;"></div>
+    <div class="petal p-core" style="--r: 195deg; --delay: 0.9s;"></div>
+    <div class="petal p-core" style="--r: 285deg; --delay: 1.0s;"></div>
+
+    <!-- Серединка -->
+    <div class="center-bud"></div>
   </div>
 
   <div class="message">
@@ -302,8 +270,8 @@
       const tg = window.Telegram.WebApp;
       tg.ready();
       tg.expand();
-      tg.setHeaderColor('#090205');
-      tg.setBackgroundColor('#090205');
+      tg.setHeaderColor('#0a0104');
+      tg.setBackgroundColor('#0a0104');
     }
   </script>
 </body>
